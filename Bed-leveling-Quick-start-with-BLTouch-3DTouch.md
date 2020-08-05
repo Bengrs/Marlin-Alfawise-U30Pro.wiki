@@ -142,12 +142,12 @@ index 9f85f2949..4bf806d8d 100644
 
 # Configuration and setup
 
-Install a millimeter paper on the bed, it has be aligned with the X and Y axis. Lower the extruder onto the bed (make sure it's cold). Send the following gcode to the printer: `M280 P0 S10`, it will push the BLTouch/3DTouch pin. Now you can mark on the paper the position of the pin and the extruder and calculate the offset between them for the X and Y axis. Based on the values found you may update your firmware X_PROBE_OFFSET_FROM_EXTRUDER and Y_PROBE_OFFSET_FROM_EXTRUDER values.
+Install a millimeter graph paper on the bed, it has be aligned with the X and Y axis. Lower the nozzle onto the bed (make sure it's cold). Send the following gcode to the printer: `M280 P0 S10`, it will push out the BLTouch/3DTouch probe. Now you can mark on the paper the position of the pin and the nozzle and calculate the offset between them for the X and Y axis. Based on the values found you may update your firmware X_PROBE_OFFSET_FROM_EXTRUDER and Y_PROBE_OFFSET_FROM_EXTRUDER values.
 
-The Z offset is easier to configure with gcode and to be stored in the printer memory has it may vary (bed change, etc...). You must use a software like pronterface in order to mesure the offset.
-Do a simple homing on each axis. After the Z homing, move the head of X_PROBE_OFFSET_FROM_EXTRUDER on X axis and Y_PROBE_OFFSET_FROM_EXTRUDER on Y axis in order to place the extruder just above the point where the Z homing was made. Then lower it until the extruder touch the bed. You must find a negative value. We will store this value with the following gcode `M851 Z-2.10` (exemple with a -2.10mm offset).
+The Z offset is easier to configure with gcode and to be stored in the printer memory has it may vary (bed change, etc...). You must use a software like pronterface in order to measure the offset.
+Do a simple homing on each axis. After the Z homing, move the head of X_PROBE_OFFSET_FROM_EXTRUDER on X axis and Y_PROBE_OFFSET_FROM_EXTRUDER on Y axis in order to place the nozzle just above the point where the Z homing was made. Then lower it until the nozzle touch the bed. You must find a negative value. We will store this value with the following gcode `M851 Z-2.10` (example with a -2.10mm offset).
 
-Now just launch a `G29` the printer should do an auto bedleveling. After it finished send a `M500` to save the data to the printer memory.
+Now just launch a `G29` the printer should do an auto bed levelling. After it finished send a `M500` to save the data to the printer memory.
 
 # Initial gcode
 
@@ -159,12 +159,13 @@ M82        ;set extruder to absolute mode
 M107       ;start with the fan off
 G28 X0 Y0  ;move X/Y to min endstops
 G28 Z0     ;move Z to min endstops
+M420 S1    ;enable bedleveling
+G0 X0 Y0 F1000          ;go back to origin
 G1 Z1 F1000             ;move up slightly
 G1 Y60.0 Z0 E9.0 F1000.0;intro line
 G1 Y100.0 E21.5 F1000.0 ;continue line
 G92 E0                  ;zero the extruded length again
 G1 F80
-M420 S1
 ;Put printing message on LCD screen
 M117 Printing...
 ; -- end of START GCODE --
